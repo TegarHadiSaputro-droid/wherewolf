@@ -1,0 +1,154 @@
+*{
+ list-style: none;
+ margin: 0;
+ padding: 0;
+ font-weight: 400;
+ font-style: normal;
+ box-sizing: border-box;
+}
+
+html, body {
+  overflow: auto;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+
+nav{
+    background-color: black;
+    padding: 1rem;
+    width: 100vw;
+
+}
+
+nav ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    justify-content:space-around;
+    display: flex;
+}
+
+nav ul li{
+    display: inline;
+    background-color: black;
+}
+
+nav ul li a {
+    color: white;
+    padding: 0.5rem 1rem;
+    display: block;
+    text-decoration: none;
+    font-family: "Asimovian", sans-serif;
+    font-weight: 400;
+}
+
+nav ul li a:hover {
+    background-color: black;
+}
+
+
+body {
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000000;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-size: cover;
+      overflow: hidden;
+      color: #000000;
+      background-image: url(Desain\ tanpa\ judul\ \(1\).jpg)
+
+    }
+
+    .background{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.7);
+      z-index: -1;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+    }
+
+  .glass-card {
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 8.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 30px 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  color: rgb(10, 10, 10);
+  margin-top: 120px ;
+
+}
+
+.glass-card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+
+}
+
+.glass-card p {
+  font-size: 14px;
+  margin-bottom: 25px;
+  opacity: 0.8;
+
+}
+
+.glass-card label {
+display: block;
+margin-bottom: 6px;
+font-size: 14px;
+
+}
+
+.glass-card input {
+width: 100%;
+padding: 12px 14px;
+margin-bottom: 20px;
+border: 1px solid rgba(0, 0, 0, 0.2);
+border-radius: 8px;
+font-size: 14px;
+outline: none;
+background:rgba(255, 255, 255, 0.6);
+
+}
+
+.glass-card input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.glass-card button {
+  width: 100%;
+  color: rgb(15, 15, 15);
+  padding: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.0);;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer; 
+  
+}
+
+.glass-card button:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+

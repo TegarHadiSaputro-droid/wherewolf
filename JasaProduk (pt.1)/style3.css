@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.half-bg {
+  background-image: url('spa.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 50vh; /* setengah layar */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.content {
+  padding: 40px;
+  background-color: #f9f9f9;
+}

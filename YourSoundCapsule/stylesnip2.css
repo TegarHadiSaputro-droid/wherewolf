@@ -1,0 +1,169 @@
+* {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+html,
+body {
+  overflow: auto;
+}
+
+::-webkit-scrollbar {  
+  width: 0;
+  background: transparent;
+}
+
+nav {
+  background-color: black;
+  padding: 1rem;
+  width: 100vw;
+
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  justify-content: space-around;
+  display: flex;
+}
+
+nav ul li {
+  display: inline;
+  background-color: black;
+}
+
+nav ul li a {
+  color: white;
+  padding: 0.5rem 1rem;
+  display: block;
+  text-decoration: none;
+  font-family: "Asimovian", sans-serif;
+  font-weight: 400;
+}
+
+nav ul li a:hover {
+  background-color: black;
+}
+
+
+
+body {
+  background-size: cover;
+  background-color: black;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  color: #010101;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+
+}
+
+.body-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: scale(1.1);
+  z-index: 0;
+  filter: blur(10px);
+
+}
+
+h1 {
+  margin: 40px 0 20px;
+  font-size: 8.7rem;
+  text-shadow: 0 2px 5px rgba(243, 239, 239, 0.1);
+  color: white;
+}
+
+.header {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-13px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.header img {
+  width: 150px;
+  animation: float 3s ease-in-out infinite;
+}
+
+
+
+.music-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 20px;
+
+}
+
+.music-card {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+
+}
+
+.music-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.music-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.music-card h2 {
+  margin: 12px 0 4px;
+  font-size: 1.25rem;
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 700px;
+  font-style: normal;
+}
+
+.music-card p {
+  margin: 0 0 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.music-card a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Card Game - Image Version</title>
+    <style>
+        :root {
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --purple: #9b59b6;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        #game-container {
+            background: #16213e;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid #0f3460;
+        }
+
+        .screen { display: none; }
+        .active { display: block; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background: #0f3460;
+            color: white;
+        }
+
+        button {
+            background-color: var(--green);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 100%;
+            margin-top: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        #name-inputs {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 5px;
+        }
+
+      
+        .card-display {
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #fff;
+            line-height: 0;
+            transition: transform 0.3s;
+            border: 5px solid transparent;
+        }
+
+        .card-display img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .summary-list { 
+            text-align: left; 
+            margin-top: 20px; 
+            background: #0f3460;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .summary-item { 
+            padding: 12px; 
+            border-bottom: 1px solid #16213e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        h1, h2 { margin-top: 0; }
+        p { color: #a2a2a2; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="setup-screen" class="screen active">
+        <h2>Moderator</h2>
+        <p>Berapa pemain yang ikut?</p>
+        <input type="number" id="player-count" min="1" placeholder="Masukkan angka...">
+        <button onclick="generateNameInputs()">Lanjut</button>
+    </div>
+
+    <div id="names-screen" class="screen">
+        <h2>Daftar Pemain</h2>
+        <div id="name-inputs"></div>
+        <button onclick="startGame()">Acak Kartu!</button>
+    </div>
+
+    <div id="pass-screen" class="screen">
+        <p>Silakan berikan HP kepada:</p>
+        <h1 id="current-player-label" style="font-size: 2.5rem; color: #fff;">Nama</h1>
+        <p>Pastikan orang lain tidak mengintip.</p>
+        <button onclick="revealCard()" style="background: var(--purple);">Lihat Kartu Saya</button>
+    </div>
+
+    <div id="card-screen" class="screen">
+        <h3 id="card-owner-name">Kartu Kamu</h3>
+        <div id="card-box" class="card-display">
+            </div>
+        <button onclick="nextPlayer()">Selesai & Tutup</button>
+    </div>
+
+    <div id="summary-screen" class="screen">
+        <h2>Data Kartu Pemain</h2>
+        <div id="summary-content" class="summary-list"></div>
+        <button onclick="location.reload()" style="background: #555;">Reset Game</button>
+    </div>
+</div>
+
+<script>
+    
+    const masterCards = [
+        { name: "Wolf", team: "merah", img: "one.png" },
+        { name: "Wolf", team: "merah", img: "one.png" },
+        { name: "Werewolf", team: "merah", img: "one.png" },
+        
+        
+        
+        
+        
+        
+        { name: "Villager", team: "hijau", img: "varga.png" },
+        { name: "Seer", team: "hijau", img: "seer.png" },
+        { name: "Guardian", team: "hijau", img: "guardian.png" },
+        { name: "Serial Killer", team: "ungu", img: "sk.png" },
+        { name: "Jester", team: "ungu", img: "jester.png" }
+       
+    ];
+
+    let playerNames = [];
+    let gameAssignments = [];
+    let currentIndex = 0;
+
+    function generateNameInputs() {
+        const count = document.getElementById('player-count').value;
+        if (count < 1) return alert("Masukkan jumlah pemain!");
+        
+        const container = document.getElementById('name-inputs');
+        container.innerHTML = "";
+        for(let i=0; i<count; i++) {
+            container.innerHTML += `<input type="text" class="p-name" placeholder="Nama Pemain ${i+1}">`;
+        }
+        showScreen('names-screen');
+    }
+
+    function startGame() {
+        const inputs = document.querySelectorAll('.p-name');
+        playerNames = Array.from(inputs).map((inp, idx) => inp.value || `Pemain ${idx + 1}`);
+
+        // Ambil kartu acak sesuai jumlah pemain
+        gameAssignments = playerNames.map(name => {
+            const randomCard = masterCards[Math.floor(Math.random() * masterCards.length)];
+            return { playerName: name, ...randomCard };
+        });
+
+        currentIndex = 0;
+        showScreen('pass-screen');
+        updatePassScreen();
+    }
+
+    function updatePassScreen() {
+        document.getElementById('current-player-label').innerText = gameAssignments[currentIndex].playerName;
+    }
+
+    function revealCard() {
+        const data = gameAssignments[currentIndex];
+        const cardBox = document.getElementById('card-box');
+        const ownerName = document.getElementById('card-owner-name');
+        
+        ownerName.innerText = `Kartu: ${data.playerName}`;
+        
+        // Menampilkan gambar PNG
+        cardBox.innerHTML = `<img src="${data.img}" alt="${data.name}" onerror="this.onerror=null; this.parentNode.innerHTML='<div style=padding:40px;color:black>Gambar tidak ditemukan:<br>${data.img}</div>';">`;
+        
+        // Warna border sesuai tim
+        const colors = { hijau: 'var(--green)', merah: 'var(--red)', ungu: 'var(--purple)' };
+        cardBox.style.borderColor = colors[data.team];
+        
+        showScreen('card-screen');
+    }
+
+    function nextPlayer() {
+        currentIndex++;
+        if (currentIndex < gameAssignments.length) {
+            updatePassScreen();
+            showScreen('pass-screen');
+        } else {
+            showSummary();
+        }
+    }
+
+    function showSummary() {
+        const content = document.getElementById('summary-content');
+        const colors = { hijau: '#2ecc71', merah: '#e74c3c', ungu: '#9b59b6' };
+        
+        content.innerHTML = gameAssignments.map(ga => `
+            <div class="summary-item">
+                <span><strong>${ga.playerName}</strong></span>
+                <span>${ga.name} <span class="badge" style="background:${colors[ga.team]}"></span></span>
+            </div>
+        `).join('');
+        showScreen('summary-screen');
+    }
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
